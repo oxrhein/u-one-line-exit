@@ -6,11 +6,12 @@ Stdlib only, no network, deterministic.
 
 import os
 
-# 116 characters. The gate (RULES.txt) allows 1-140.
-LETTER = (
-    "Please accept this as my resignation \u2014 I've been promoted "
-    "to customer at a company that actually answers my emails."
-)
+# One line, built by a tiny helper so the text lives in one place.
+def build_line():
+    return (
+        "Please accept this as my resignation \u2014 I've been promoted "
+        "to customer at a company that actually answers my emails."
+    )
 
 OUTPUT_NAME = "entry.txt"
 
@@ -25,7 +26,7 @@ def write_letter(text, out_dir):
 
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    write_letter(LETTER, out_dir)
+    write_letter(build_line(), out_dir)
 
 
 if __name__ == "__main__":
